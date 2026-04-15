@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentin Mantis HQ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-glow"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="status-wrapper">
+                <div class="status-indicator">
+                    <div class="dot online" id="server-status"></div>
+                    <span>Server Online</span>
+                </div>
+                <div class="status-indicator mic-status" id="mic-status-badge">
+                    <div class="dot standby" id="mic-dot"></div>
+                    <span id="mic-state-text">Mic Standby</span>
+                </div>
+            </div>
+            <h1>Mantis</h1>
+            <p class="subtitle">Personal Intelligence Core</p>
+        </header>
+
+        <!-- Main Visualizer (Compact) -->
+        <div class="ai-core-container">
+            <div class="ai-core" id="ai-core">
+                <div class="core-inner"></div>
+                <div class="ring-1"></div>
+                <div class="ring-2"></div>
+            </div>
+            <div class="status-text" id="status-text">Warte auf Initialisierung...</div>
+        </div>
+
+        <!-- Conversation Log (Maximized) -->
+        <div class="chat-log" id="chat-log">
+            <div class="message agent">Starte den Core, um die Verbindung zu Mantis herzustellen.</div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button id="init-btn" class="btn primary">Mantis Initialisieren</button>
+            <button id="mic-btn" class="btn secondary hidden">
+                Dauerhaftes Mikrofon aktivieren
+            </button>
+        </div>
+    </div>
+
+    <audio id="audio-player" style="display: none;"></audio>
+    <script src="app.js"></script>
+</body>
+</html>
