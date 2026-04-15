@@ -11,17 +11,20 @@ from openai import OpenAI
 # ==========================================
 # 1. KONFIGURATION
 # ==========================================
+from dotenv import load_dotenv
+load_dotenv()
+
 WAKE_WORD = "hallo"
 
 # --- LM Studio (Priorität laut Vorgabe) ---
 # LM Studio bietet einen OpenAI-kompatiblen Endpoint an auf Port 1234
-USE_LM_STUDIO = True  
-LM_STUDIO_URL = "http://192.168.0.70:1234/v1"
-LM_STUDIO_MODEL = "google/gemma-4-26b-a4b"  # Der exakte Name, wie er in LM Studio geladen ist
+USE_LM_STUDIO = os.getenv("USE_LM_STUDIO", "True").lower() == "true"
+LM_STUDIO_URL = os.getenv("LM_STUDIO_URL", "http://127.0.0.1:1234/v1")
+LM_STUDIO_MODEL = os.getenv("LM_STUDIO_MODEL", "google/gemma-4-26b-a4b")
 
 # --- Ollama (Alternative) ---
-OLLAMA_API_GENERATE = "http://localhost:11434/api/generate"
-OLLAMA_MODEL = "qwen3.5:4b"  # Das Modell auf Ollama. (Sichtbar unter /api/tags)
+OLLAMA_API_GENERATE = os.getenv("OLLAMA_API_GENERATE", "http://localhost:11434/api/generate")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3.5:4b")
 
 # ==========================================
 # 2. INITIALISIERUNG
@@ -86,7 +89,7 @@ def ask_llm(prompt):
             )
             return response.choices[0].message.content.strip()
         except Exception as e:
-            return f"[LM Studio Fehler] Konnte keine Verbindung zu 192.168.0.70 herstellen: {e}"
+            return f"[LM Studio Fehler] Konnte keine Verbindung herstellen: {e}"
     else:
         try:
             res = requests.post(OLLAMA_API_GENERATE, json={

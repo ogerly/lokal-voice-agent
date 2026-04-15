@@ -13,9 +13,12 @@ app = Flask(__name__, static_folder='public')
 # ==========================================
 # 1. KONFIGURATION & INIT
 # ==========================================
-USE_LM_STUDIO = True  
-LM_STUDIO_URL = "http://192.168.0.70:1234/v1"
-LM_STUDIO_MODEL = "google/gemma-4-26b-a4b" 
+from dotenv import load_dotenv
+load_dotenv()
+
+USE_LM_STUDIO = os.getenv("USE_LM_STUDIO", "True").lower() == "true"
+LM_STUDIO_URL = os.getenv("LM_STUDIO_URL", "http://127.0.0.1:1234/v1")
+LM_STUDIO_MODEL = os.getenv("LM_STUDIO_MODEL", "google/gemma-4-26b-a4b")
 IDENTITY_FILE = "identity.md"
 
 print("[System] Lade Whisper Modell (base)...")

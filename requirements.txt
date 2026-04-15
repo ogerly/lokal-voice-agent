@@ -1,0 +1,8 @@
+flask
+faster-whisper
+SpeechRecognition
+openai
+edge-tts
+pygame
+requests
+python-dotenv
